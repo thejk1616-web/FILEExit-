@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JK_FREENET Hub</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+        body {
+            background-color: #060913;
+            color: #e2e8f0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            width: 100%;
+            max-width: 480px;
+            margin-top: 20px;
+        }
+        
+        /* Premium Glowing Logo */
+        .logo-container {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            border-radius: 16px;
+            background: linear-gradient(145deg, #0b132b, #111c44);
+            border: 1px solid rgba(0, 242, 254, 0.2);
+            box-shadow: 0 0 25px rgba(0, 242, 254, 0.1);
+        }
+        .logo-text {
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: #fff;
+            text-shadow: 0 0 10px #00f2fe, 0 0 20px #00f2fe, 0 0 30px #4facfe;
+            animation: pulse 2s infinite alternate;
+        }
+        .subtitle {
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Main Menu Cards */
+        .main-card {
+            background: #0b132b;
+            border: 1px solid #1c2541;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .main-card:hover {
+            border-color: #00f2fe;
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.2);
+            transform: translateY(-2px);
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .card-icon {
+            font-size: 20px;
+            color: #00f2fe;
+        }
+        .arrow {
+            font-size: 14px;
+            color: #64748b;
+            transition: transform 0.3s ease;
+        }
+        .active .arrow {
+            transform: rotate(90deg);
+            color: #00f2fe;
+        }
+
+        /* Sub-menus */
+        .sub-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            padding-left: 5px;
+        }
+        .active + .sub-menu {
+            max-height: 300px;
+            margin-top: 4px;
+            margin-bottom: 16px;
+        }
+
+        /* Final Action Links */
+        .file-btn {
+            background: rgba(28, 37, 65, 0.5);
+            color: #38bdf8;
+            text-decoration: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            border: 1px solid #1c2541;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s;
+            margin-bottom: 10px;
+        }
+        .file-btn:hover {
+            color: #ffffff;
+            border-color: #00f2fe;
+            background: #1c2541;
+        }
+        .file-btn::after {
+            content: '💎';
+            font-size: 14px;
+        }
+
+        .direct-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #475569;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        @keyframes pulse {
+            from { text-shadow: 0 0 8px #00f2fe, 0 0 15px #00f2fe; }
+            to { text-shadow: 0 0 15px #00f2fe, 0 0 25px #4facfe, 0 0 35px #4facfe; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- JK_FREENET Logo Section -->
+    <div class="logo-container">
+        <div class="logo-text">🔥 JK_FREENET 🔥</div>
+        <div class="subtitle">Premium Config Indexer</div>
+    </div>
+
+    <!-- 1. TELEGRAM PKG CARD (Dropdown) -->
+    <div class="main-card" onclick="toggleMenu(this)">
+        <div class="card-header">
+            <div class="card-title">
+                <span class="card-icon">🚀</span> Telegram Pkg
+            </div>
+            <div class="arrow">▶</div>
+        </div>
+    </div>
+    
+    <div class="sub-menu">
+        <!-- HTTP Injector File Link -->
+        <a href="https://t.me/JK_FREENET/1935?single" target="_blank" class="direct-link">
+            <div class="file-btn">🛸 HTTP Injector File</div>
+        </a>
+        <!-- TLS Tunnel File Link -->
+        <a href="https://t.me/JK_FREENET/1955" target="_blank" class="direct-link">
+            <div class="file-btn">🛰️ TLS Tunnel File (.tls)</div>
+        </a>
+    </div>
+
+    <!-- 2. FAST DNS CARD (Direct Link) -->
+    <a href="https://t.me/JK_FREENET/1951?single" target="_blank" class="direct-link">
+        <div class="main-card">
+            <div class="card-header">
+                <div class="card-title">
+                    <span class="card-icon">👑</span> Fast DNS
+                </div>
+                <div class="arrow" style="color: #00f2fe;">✨</div>
+            </div>
+        </div>
+    </a>
+
+    <footer>POWERED BY JOKER (The7jk) • 2026</footer>
+</div>
+
+<script>
+    function toggleMenu(card) {
+        card.classList.toggle('active');
+    }
+</script>
+
+</body>
+</html>
